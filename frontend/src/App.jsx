@@ -13,7 +13,9 @@ import UrlAnalyzer from "./pages/UrlAnalyzer";
 
 function App() {
   const navigate = useNavigate();
-  const [isAuthenticated, setIsAuthenticated] = useState(Boolean(localStorage.getItem("accessToken")));
+  const [isAuthenticated, setIsAuthenticated] = useState(
+    Boolean(localStorage.getItem("accessToken"))
+  );
 
   function handleLogout() {
     localStorage.removeItem("accessToken");
@@ -30,16 +32,69 @@ function App() {
 
   return (
     <Routes>
-      <Route path="/" element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Landing />} />
-      <Route path="/login" element={<Login setIsAuthenticated={setIsAuthenticated} />} />
+      <Route
+        path="/"
+        element={isAuthenticated ? <Navigate to="/dashboard" replace /> : <Landing />}
+      />
+
+      <Route
+        path="/login"
+        element={<Login setIsAuthenticated={setIsAuthenticated} />}
+      />
+
       <Route path="/register" element={<Register />} />
-      <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-      <Route path="/url-analyzer" element={<ProtectedRoute><UrlAnalyzer /></ProtectedRoute>} />
-      <Route path="/text-analyzer" element={<ProtectedRoute><TextAnalyzer /></ProtectedRoute>} />
-      <Route path="/password-checker" element={<ProtectedRoute><PasswordChecker /></ProtectedRoute>} />
-      <Route path="/history" element={<ProtectedRoute><ScanHistory /></ProtectedRoute>} />
+
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/url-analyzer"
+        element={
+          <ProtectedRoute>
+            <UrlAnalyzer />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/text-analyzer"
+        element={
+          <ProtectedRoute>
+            <TextAnalyzer />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/password-checker"
+        element={
+          <ProtectedRoute>
+            <PasswordChecker />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/history"
+        element={
+          <ProtectedRoute>
+            <ScanHistory />
+          </ProtectedRoute>
+        }
+      />
+
       <Route path="/scan-history" element={<Navigate to="/history" replace />} />
-      <Route path="*" element={<Navigate to={isAuthenticated ? "/dashboard" : "/"} replace />} />
+
+      <Route
+        path="*"
+        element={<Navigate to={isAuthenticated ? "/dashboard" : "/"} replace />}
+      />
     </Routes>
   );
 }
